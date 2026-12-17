@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-gray-900 mb-6">Статусы</h1>
+
+<div class="mb-6">
+    <a href="{% url 'statuses_create' %}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-md transition">
+        Создать статус
+    </a>
+</div>
+
+<div class="overflow-x-auto bg-white border border-gray-200 rounded-lg shadow-sm">
+    <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
+        <thead class="bg-gray-50 font-semibold text-gray-900">
+            <tr>
+                <th class="px-6 py-3">ID</th>
+                <th class="px-6 py-3">Имя</th>
+                <th class="px-6 py-3">Дата создания</th>
+                <th class="px-6 py-3"></th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+            {% for status in statuses %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4">{{ status.id }}</td>
+                <td class="px-6 py-4">{{ status.name }}</td>
+                <td class="px-6 py-4">{{ status.created_at|date:"d.m.Y H:i" }}</td>
+                <td class="px-6 py-4 space-x-2">
+                    <a href="{% url 'statuses_update' status.id %}" class="text-blue-600 hover:underline">Изменить</a>
+                    <a href="{% url 'statuses_delete' status.id %}" class="text-red-600 hover:underline">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
