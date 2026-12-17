@@ -48,6 +48,6 @@ class StatusDeleteView(StatusLoginRequiredMixin, SuccessMessageMixin, DeleteView
         except ProtectedError:
             messages.error(
                 request
-                , "Невозможно удалить статус, потому что он используется"
+                , "Невозможно удалить статус"
             )
             return redirect("statuses_index")
