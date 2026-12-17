@@ -9,6 +9,46 @@
     </a>
 </div>
 
+<div class="bg-gray-100 border border-gray-200 rounded-lg p-5 mb-6">
+    <form method="get" class="space-y-4">
+        <div class="flex flex-wrap items-center gap-6">
+            <div class="flex items-center gap-2">
+                <label for="{{ filter.form.status.id_for_label }}" class="text-sm font-medium text-gray-800 whitespace-nowrap">
+                    {{ filter.form.status.label }}:
+                </label>
+                {{ filter.form.status }}
+            </div>
+
+            <div class="flex items-center gap-2">
+                <label for="{{ filter.form.executor.id_for_label }}" class="text-sm font-medium text-gray-800 whitespace-nowrap">
+                    {{ filter.form.executor.label }}:
+                </label>
+                {{ filter.form.executor }}
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+            <div class="flex items-center gap-2">
+                <label for="{{ filter.form.labels.id_for_label }}" class="text-sm font-medium text-gray-800 whitespace-nowrap">
+                    {{ filter.form.labels.label }}:
+                </label>
+                {{ filter.form.labels }}
+            </div>
+
+            <div class="flex items-center gap-2">
+                {{ filter.form.self_tasks }}
+                <label for="{{ filter.form.self_tasks.id_for_label }}" class="text-sm font-medium text-gray-800 whitespace-nowrap">
+                    {{ filter.form.self_tasks.label }}:
+                </label>
+            </div>
+
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-md transition cursor-pointer">
+                Показать
+            </button>
+        </div>
+    </form>
+</div>
+
 <div class="overflow-x-auto bg-white border border-gray-200 rounded-lg shadow-sm">
     <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
         <thead class="bg-gray-50 font-semibold text-gray-900">

@@ -1,6 +1,7 @@
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
+from labels.models import Label
 from statuses.models import Status
 from .models import Task
 
@@ -70,3 +71,53 @@ class TaskCRUDTests(TestCase):
         response = self.client.post(reverse("tasks_delete", args=[self.task.id]))
         self.assertRedirects(response, reverse("tasks_index"))
         self.assertFalse(Task.objects.filter(id=self.task.id).exists())
+
+
+class TaskFilterTests(TestCase):
+    def setUp(self):
+        self.user1 = User.objects.create_user(username="user1", password="123")
+        self.user2 = User.objects.create_user(username="user2", password="123")
+        self.status1 = Status.objects.create(name="В работе")
+        self.status2 = Status.objects.create(name="Завершен")
+        self.label1 = Label.objects.create(name="Баг")
+        self.label2 = Label.objects.create(name="Фича")
+
+        self.task1 = Task.objects.create(
+            name="Задача 1",
+            status=self.status1,
+            author=self.user1,
+            executor=self.user2,
+        )
+        self.task1.labels.add(self.label1)
+
+        self.task2 = Task.objects.create(
+            name="Задача 2",
+            status=self.status2,
+            author=self.user2,
+            executor=self.user1,
+        )
+        self.task2.labels.add(self.label2)
+
+    def test_filter_by_status(self):
+        self.client.force_login(self.user1)
+        response = self.client.get(reverse("tasks_index"), {"status": self.status1.id})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_by_executor(self):
+        self.client.force_login(self.user1)
+        response = self.client.get(reverse("tasks_index"), {"executor": self.user1.id})
+        self.assertContains(response, "Задача 2")
+        self.assertNotContains(response, "Задача 1")
+
+    def test_filter_by_label(self):
+        self.client.force_login(self.user1)
+        response = self.client.get(reverse("tasks_index"), {"labels": self.label1.id})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")
+
+    def test_filter_self_tasks(self):
+        self.client.force_login(self.user1)
+        response = self.client.get(reverse("tasks_index"), {"self_tasks": "on"})
+        self.assertContains(response, "Задача 1")
+        self.assertNotContains(response, "Задача 2")

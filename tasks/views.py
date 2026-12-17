@@ -4,8 +4,10 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django_filters.views import FilterView
 
 from .forms import TaskForm
+from .filters import TaskFilter
 from .models import Task
 
 
@@ -14,7 +16,7 @@ class TaskLoginRequiredMixin(LoginRequiredMixin):
         messages.error(self.request, "Вы не авторизованы! Пожалуйста, выполните вход.")
         return redirect("login")
 
-        
+
 class TaskAuthorRequiredMixin(UserPassesTestMixin):
     def test_func(self):
         return self.request.user.is_authenticated and self.get_object().author == self.request.user
@@ -27,8 +29,9 @@ class TaskAuthorRequiredMixin(UserPassesTestMixin):
         return redirect("tasks_index")
 
 
-class TaskListView(TaskLoginRequiredMixin, ListView):
+class TaskListView(TaskLoginRequiredMixin, FilterView):
     model = Task
+    filterset_class = TaskFilter
     template_name = "tasks/index.html"
     context_object_name = "tasks"
 
