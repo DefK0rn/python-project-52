@@ -20,6 +20,10 @@ git clone https://github.com/DefK0rn/python-project-52.git
 cd python-project-52
 ```
 
+## Ссылка на деплой
+
+[Менеджер задач на Render](https://python-project-52-e6cb.onrender.com)
+
 ## Использование
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
