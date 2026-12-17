@@ -9,6 +9,7 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from .forms import StatusForm
 from .models import Status
 
+
 class StatusLoginRequiredMixin(LoginRequiredMixin):
     def handle_no_permission(self):
         messages.error(self.request, "Вы не авторизованы! Пожалуйста, выполните вход.")
@@ -45,5 +46,8 @@ class StatusDeleteView(StatusLoginRequiredMixin, SuccessMessageMixin, DeleteView
         try:
             return super().post(request, *args, **kwargs)
         except ProtectedError:
-            messages.error(request, "Невозможно удалить статус, потому что он используется")
+            messages.error(
+                request
+                , "Невозможно удалить статус, потому что он используется"
+            )
             return redirect("statuses_index")

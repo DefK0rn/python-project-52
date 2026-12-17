@@ -47,6 +47,9 @@ class LabelDeleteView(LabelLoginRequiredMixin, SuccessMessageMixin, DeleteView):
 
     def post(self, request, *args, **kwargs):
         if self.get_object().tasks.exists():
-            messages.error(request, "Невозможно удалить метку, потому что она используется")
+            messages.error(
+                request
+                , "Невозможно удалить метку, потому что она используется"
+            )
             return redirect("labels_index")
         return super().post(request, *args, **kwargs)

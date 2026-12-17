@@ -1,15 +1,21 @@
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
+
 from labels.models import Label
 from statuses.models import Status
+
 from .models import Task
 
 
 class TaskCRUDTests(TestCase):
     def setUp(self):
-        self.author = User.objects.create_user(username="author", first_name="Ivan", last_name="Ivanov", password="123")
-        self.other_user = User.objects.create_user(username="other", first_name="Petr", last_name="Petrov", password="123")
+        self.author = User.objects.create_user(
+            username="author", first_name="Ivan", last_name="Ivanov", password="123"
+        )
+        self.other_user = User.objects.create_user(
+            username="other", first_name="Petr", last_name="Petrov", password="123"
+        )
         self.status = Status.objects.create(name="В работе")
         self.task = Task.objects.create(
             name="Тестовая задача",
@@ -75,8 +81,12 @@ class TaskCRUDTests(TestCase):
 
 class TaskFilterTests(TestCase):
     def setUp(self):
-        self.user1 = User.objects.create_user(username="user1", password="123")
-        self.user2 = User.objects.create_user(username="user2", password="123")
+        self.user1 = User.objects.create_user(
+            username="user1", password="123"
+        )
+        self.user2 = User.objects.create_user(
+            username="user2", password="123"
+        )
         self.status1 = Status.objects.create(name="В работе")
         self.status2 = Status.objects.create(name="Завершен")
         self.label1 = Label.objects.create(name="Баг")

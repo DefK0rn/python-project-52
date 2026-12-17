@@ -3,27 +3,40 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    UpdateView,
+)
 from django_filters.views import FilterView
 
-from .forms import TaskForm
 from .filters import TaskFilter
+from .forms import TaskForm
 from .models import Task
 
 
 class TaskLoginRequiredMixin(LoginRequiredMixin):
     def handle_no_permission(self):
-        messages.error(self.request, "Вы не авторизованы! Пожалуйста, выполните вход.")
+        messages.error(
+            self.request
+            , "Вы не авторизованы! Пожалуйста, выполните вход."
+        )
         return redirect("login")
 
 
 class TaskAuthorRequiredMixin(UserPassesTestMixin):
     def test_func(self):
-        return self.request.user.is_authenticated and self.get_object().author == self.request.user
+        return self.request.user.is_authenticated and (
+            self.get_object().author == self.request.user
+        )
 
     def handle_no_permission(self):
         if not self.request.user.is_authenticated:
-            messages.error(self.request, "Вы не авторизованы! Пожалуйста, выполните вход.")
+            messages.error(
+                self.request
+                , "Вы не авторизованы! Пожалуйста, выполните вход."
+            )
             return redirect("login")
         messages.error(self.request, "Задачу может удалить только ее автор")
         return redirect("tasks_index")

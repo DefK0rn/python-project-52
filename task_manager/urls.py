@@ -17,12 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
+
 from users.views import UserLoginView, UserLogoutView
 
 
 def trigger_error(request):
-    division_by_zero = 1 / 0
-    
+    raise ZeroDivisionError("Sentry test error")
+
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="index.html"), name="index"),

@@ -11,7 +11,10 @@ class UserPermissionMixin(LoginRequiredMixin, UserPassesTestMixin):
 
     def handle_no_permission(self):
         if not self.request.user.is_authenticated:
-            messages.error(self.request, "Вы не авторизованы! Пожалуйста, выполните вход.")
+            messages.error(
+                self.request
+                , "Вы не авторизованы! Пожалуйста, выполните вход."
+            )
             return redirect("login")
         messages.error(self.request, self.permission_denied_message)
         return redirect("users_index")

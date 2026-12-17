@@ -1,8 +1,10 @@
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
+
 from statuses.models import Status
 from tasks.models import Task
+
 from .models import Label
 
 

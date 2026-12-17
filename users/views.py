@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import ProtectedError
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
@@ -44,7 +45,10 @@ class UserDeleteView(UserPermissionMixin, SuccessMessageMixin, DeleteView):
         try:
             return super().post(request, *args, **kwargs)
         except ProtectedError:
-            messages.error(request, "Невозможно удалить пользователя, потому что он используется")
+            messages.error(
+                request
+                , "Невозможно удалить пользователя, потому что он используется"
+            )
             return redirect("users_index")
 
 

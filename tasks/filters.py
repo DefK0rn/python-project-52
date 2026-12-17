@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 
 from labels.models import Label
 from statuses.models import Status
+
 from .models import Task
 
 
@@ -19,7 +20,15 @@ class TaskFilter(django_filters.FilterSet):
         label="Статус",
         empty_label="Не выбрано",
         widget=forms.Select(
-            attrs={"class": "rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"}
+            attrs={"class": """
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500 
+                    text-sm
+                    """
+                }
         ),
     )
     executor = UserFullNameChoiceFilter(
@@ -27,7 +36,15 @@ class TaskFilter(django_filters.FilterSet):
         label="Исполнитель",
         empty_label="Не выбрано",
         widget=forms.Select(
-            attrs={"class": "rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"}
+            attrs={"class": """
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500 
+                    text-sm
+                    """
+                }
         ),
     )
     labels = django_filters.ModelChoiceFilter(
@@ -35,14 +52,30 @@ class TaskFilter(django_filters.FilterSet):
         label="Метка",
         empty_label="Не выбрано",
         widget=forms.Select(
-            attrs={"class": "rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"}
+            attrs={"class": """
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500 
+                    text-sm
+                    """
+                }
         ),
     )
     self_tasks = django_filters.BooleanFilter(
         method="filter_self_tasks",
         label="Только свои задачи",
         widget=forms.CheckboxInput(
-            attrs={"class": "rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500"}
+            attrs={
+                "class": """
+                    rounded 
+                    border-gray-300 
+                    text-blue-600 
+                    shadow-sm 
+                    focus:ring-blue-500
+                    """
+                }
         ),
     )
 

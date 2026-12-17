@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
+
 from .models import Task
 
 
@@ -35,5 +36,13 @@ class TaskForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs.update(
-                {"class": "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"}
+                {"class": """
+                    w-full 
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500
+                    """
+                }
             )

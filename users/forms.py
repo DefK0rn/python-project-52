@@ -10,7 +10,10 @@ class CustomUserCreationForm(UserCreationForm):
         label="Имя пользователя",
         max_length=150,
         required=True,
-        help_text="Обязательное поле. Не более 150 символов. Только буквы, цифры и символы @/./+/-/_.",
+        help_text=(
+            "Обязательное поле. Не более 150 символов. "
+            "Только буквы, цифры и символы @/./+/-/_."
+        ),
     )
 
     class Meta:
@@ -20,13 +23,28 @@ class CustomUserCreationForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["password1"].label = "Пароль"
-        self.fields["password1"].help_text = "Ваш пароль должен содержать как минимум 3 символа."
+        
+        self.fields["password1"].help_text = (
+            "Ваш пароль должен содержать как минимум 3 символа."
+        )
+        
         self.fields["password2"].label = "Подтверждение пароля"
-        self.fields["password2"].help_text = "Для подтверждения введите, пожалуйста, пароль ещё раз."
+        
+        self.fields["password2"].help_text = (
+            "Для подтверждения введите, пожалуйста, пароль ещё раз."
+        )
 
         for field in self.fields.values():
             field.widget.attrs.update(
-                {"class": "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"}
+                {"class": """
+                    w-full 
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500
+                    """
+                }
             )
 
 
@@ -45,5 +63,13 @@ class CustomLoginForm(AuthenticationForm):
         self.fields["password"].label = "Пароль"
         for field in self.fields.values():
             field.widget.attrs.update(
-                {"class": "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"}
+                {"class": """
+                    w-full 
+                    rounded-md 
+                    border-gray-300 
+                    shadow-sm 
+                    focus:border-blue-500 
+                    focus:ring-blue-500
+                    """
+                }
             )

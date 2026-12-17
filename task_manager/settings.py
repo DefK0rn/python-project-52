@@ -11,9 +11,10 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 import os
 from pathlib import Path
+
 import dj_database_url
-from dotenv import load_dotenv
 import sentry_sdk
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -25,7 +26,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-j42df2f+z$6*md_*c*gpyauxqvn0%^2kjwvi4(xrrlb5w35zdc")
+SECRET_KEY = os.getenv(
+    "SECRET_KEY"
+    , "django-insecure-j42df2f+z$6*md_*c*gpyauxqvn0%^2kjwvi4(xrrlb5w35zdc"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
@@ -94,21 +98,6 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
-
-"""AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]"""
 AUTH_PASSWORD_VALIDATORS = []
 
 
