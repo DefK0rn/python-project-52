@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md">
+    <h1 class="text-3xl font-bold text-gray-900 mb-4">Удаление метки</h1>
+    <p class="mb-6 text-gray-700">Вы уверены, что хотите удалить {{ object.name }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-md transition cursor-pointer">
+            Да, удалить
+        </button>
+    </form>
+</div>
+{% endblock %}

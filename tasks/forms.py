@@ -17,16 +17,18 @@ class TaskForm(forms.ModelForm):
 
     class Meta:
         model = Task
-        fields = ["name", "description", "status", "executor"]
+        fields = ["name", "description", "status", "executor", "labels"]
         labels = {
             "name": "Имя",
             "description": "Описание",
             "status": "Статус",
             "executor": "Исполнитель",
+            "labels": "Метки",
         }
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "Имя"}),
             "description": forms.Textarea(attrs={"placeholder": "Описание", "rows": 4}),
+            "labels": forms.SelectMultiple(),
         }
 
     def __init__(self, *args, **kwargs):

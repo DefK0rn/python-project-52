@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from labels.models import Label
 from statuses.models import Status
 
 
@@ -32,6 +33,12 @@ class Task(models.Model):
         blank=True,
         null=True,
         verbose_name="Исполнитель",
+    )
+    labels = models.ManyToManyField(
+        Label,
+        related_name="tasks",
+        blank=True,
+        verbose_name="Метки",
     )
     created_at = models.DateTimeField(
         auto_now_add=True,

@@ -22,6 +22,17 @@
 
             <div class="font-medium text-gray-600">Дата создания</div>
             <div class="text-gray-900">{{ task.created_at|date:"d.m.Y H:i" }}</div>
+
+            <div class="font-medium text-gray-600">Метки:</div>
+            <div class="text-gray-900">
+                {% if task.labels.all %}
+                    <ul class="list-disc list-inside">
+                        {% for label in task.labels.all %}
+                            <li>{{ label.name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
         </div>
         <div class="pt-4 space-x-3">
             <a href="{% url 'tasks_update' task.id %}" class="text-blue-600 hover:underline text-sm">Изменить</a>
