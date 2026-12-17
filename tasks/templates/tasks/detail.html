@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-gray-900 mb-6">Просмотр задачи</h1>
+
+<div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+    <div class="bg-gray-100 px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-semibold text-gray-900">{{ task.name }}</h2>
+    </div>
+    <div class="p-6 space-y-4">
+        <p class="text-gray-700 whitespace-pre-line">{{ task.description }}</p>
+        <hr class="border-gray-200">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-sm max-w-md">
+            <div class="font-medium text-gray-600">Автор</div>
+            <div class="text-gray-900">{{ task.author.get_full_name|default:task.author.username }}</div>
+
+            <div class="font-medium text-gray-600">Исполнитель</div>
+            <div class="text-gray-900">{{ task.executor.get_full_name|default:task.executor.username|default:"" }}</div>
+
+            <div class="font-medium text-gray-600">Статус</div>
+            <div class="text-gray-900">{{ task.status.name }}</div>
+
+            <div class="font-medium text-gray-600">Дата создания</div>
+            <div class="text-gray-900">{{ task.created_at|date:"d.m.Y H:i" }}</div>
+        </div>
+        <div class="pt-4 space-x-3">
+            <a href="{% url 'tasks_update' task.id %}" class="text-blue-600 hover:underline text-sm">Изменить</a>
+            <a href="{% url 'tasks_delete' task.id %}" class="text-red-600 hover:underline text-sm">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
