@@ -15,7 +15,11 @@
             <div class="text-gray-900">{{ task.author.get_full_name|default:task.author.username }}</div>
 
             <div class="font-medium text-gray-600">Исполнитель</div>
-            <div class="text-gray-900">{{ task.executor.get_full_name|default:task.executor.username|default:"" }}</div>
+            <div class="text-gray-900">
+                {% if task.executor %}
+                    {{ task.executor.get_full_name|default:task.executor.username|default:"" }}
+                {% endif %}
+            </div>
 
             <div class="font-medium text-gray-600">Статус</div>
             <div class="text-gray-900">{{ task.status.name }}</div>
