@@ -7,9 +7,7 @@
         {% csrf_token %}
         {% for field in form %}
             <div class="mb-5">
-                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-800 mb-1">
-                    {{ field.label }}
-                </label>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-800 mb-1">{{ field.label }}</label>
                 {% if field.help_text %}
                     <p class="text-xs text-gray-400 mb-2">{{ field.help_text }}</p>
                 {% endif %}
