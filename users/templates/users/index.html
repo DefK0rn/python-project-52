@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Пользователи</h1>
+
+<div class="overflow-x-auto bg-white border border-gray-200 rounded-lg shadow-sm">
+    <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
+        <thead class="bg-gray-50 font-semibold text-gray-900">
+            <tr>
+                <th class="px-6 py-3">ID</th>
+                <th class="px-6 py-3">Имя пользователя</th>
+                <th class="px-6 py-3">Полное имя</th>
+                <th class="px-6 py-3">Дата создания</th>
+                <th class="px-6 py-3"></th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+            {% for u in users %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4">{{ u.id }}</td>
+                <td class="px-6 py-4">{{ u.username }}</td>
+                <td class="px-6 py-4">{{ u.get_full_name }}</td>
+                <td class="px-6 py-4">{{ u.date_joined|date:"d.m.Y H:i" }}</td>
+                <td class="px-6 py-4 space-x-2">
+                    <a href="{% url 'users_update' u.id %}" class="text-blue-600 hover:underline">Изменить</a>
+                    <a href="{% url 'users_delete' u.id %}" class="text-red-600 hover:underline">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
