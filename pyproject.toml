@@ -9,5 +9,7 @@ dependencies = [
     "django-tailwind-cli>=4.10.1",
     "gunicorn>=27.0.1",
     "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+    "sentry-sdk[django]>=3.1.0",
     "whitenoise>=6.12.0",
 ]
