@@ -1,0 +1,46 @@
+{% load tailwind_cli %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Менеджер задач{% endblock %}</title>
+    {% tailwind_css %}
+</head>
+<body class="bg-white text-gray-900 min-h-screen flex flex-col">
+    <header class="bg-gray-100 border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <a href="{% url 'index' %}" class="font-bold text-gray-900 text-base">
+                    Менеджер задач
+                </a>
+                <a href="#" class="text-sm text-gray-700 hover:text-gray-900">
+                    Пользователи
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-sm text-gray-700 hover:text-gray-900">
+                    Вход
+                </a>
+                <a href="#" class="text-sm text-gray-700 hover:text-gray-900">
+                    Регистрация
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+        {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for message in messages %}
+                    <div role="alert" class="p-4 rounded-md border {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
