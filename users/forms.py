@@ -36,14 +36,12 @@ class CustomUserCreationForm(UserCreationForm):
 
         for field in self.fields.values():
             field.widget.attrs.update(
-                {"class": """
-                    w-full 
-                    rounded-md 
-                    border-gray-300 
-                    shadow-sm 
-                    focus:border-blue-500 
-                    focus:ring-blue-500
-                    """
+                {
+                    "placeholder": field.label,
+                    "class": (
+                        "w-full rounded-md border-gray-300 shadow-sm "
+                        "focus:border-blue-500 focus:ring-blue-500"
+                    ),
                 }
             )
 
