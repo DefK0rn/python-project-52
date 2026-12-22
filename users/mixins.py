@@ -1,9 +1,11 @@
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.mixins import UserPassesTestMixin
 from django.shortcuts import redirect
 
+from task_manager.mixins import CustomLoginRequiredMixin
 
-class UserPermissionMixin(LoginRequiredMixin, UserPassesTestMixin):
+
+class UserPermissionMixin(CustomLoginRequiredMixin, UserPassesTestMixin):
     permission_denied_message = "У вас нет прав для изменения"
 
     def test_func(self):
@@ -11,10 +13,6 @@ class UserPermissionMixin(LoginRequiredMixin, UserPassesTestMixin):
 
     def handle_no_permission(self):
         if not self.request.user.is_authenticated:
-            messages.error(
-                self.request
-                , "Вы не авторизованы! Пожалуйста, выполните вход."
-            )
-            return redirect("login")
+            return super().handle_no_permission()
         messages.error(self.request, self.permission_denied_message)
         return redirect("users_index")

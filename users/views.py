@@ -2,10 +2,10 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import ProtectedError
-from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+
+from task_manager.mixins import ProtectedDeleteMixin
 
 from .forms import CustomLoginForm, CustomUserCreationForm, CustomUserUpdateForm
 from .mixins import UserPermissionMixin
@@ -35,21 +35,20 @@ class UserUpdateView(UserPermissionMixin, SuccessMessageMixin, UpdateView):
     extra_context = {"title": "Изменение пользователя", "button_text": "Изменить"}
 
 
-class UserDeleteView(UserPermissionMixin, SuccessMessageMixin, DeleteView):
+class UserDeleteView(
+    UserPermissionMixin,
+    ProtectedDeleteMixin,
+    SuccessMessageMixin,
+    DeleteView,
+):
     model = User
     template_name = "users/delete.html"
     success_url = reverse_lazy("users_index")
     success_message = "Пользователь успешно удален"
-
-    def post(self, request, *args, **kwargs):
-        try:
-            return super().post(request, *args, **kwargs)
-        except ProtectedError:
-            messages.error(
-                request
-                , "Невозможно удалить пользователя, потому что он используется"
-            )
-            return redirect("users_index")
+    protected_message = (
+        "Невозможно удалить пользователя, потому что он используется"
+    )
+    protected_redirect_url = "users_index"
 
 
 class UserLoginView(SuccessMessageMixin, LoginView):

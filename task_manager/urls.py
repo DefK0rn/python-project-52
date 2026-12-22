@@ -20,14 +20,8 @@ from django.views.generic import TemplateView
 
 from users.views import UserLoginView, UserLogoutView
 
-
-def trigger_error(request):
-    raise ZeroDivisionError("Sentry test error")
-
-
 urlpatterns = [
     path("", TemplateView.as_view(template_name="index.html"), name="index"),
-    path("sentry-debug/", trigger_error),
     path("users/", include("users.urls")),
     path("statuses/", include("statuses.urls")),
     path("labels/", include("labels.urls")),
